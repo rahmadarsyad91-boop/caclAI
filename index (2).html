@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CalcAI — Kalkulator Cerdas</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="glow-orb glow-1"></div>
+  <div class="glow-orb glow-2"></div>
+
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">∑</span>
+        <span class="logo-text">CalcAI</span>
+      </div>
+      <div class="badge">NLP Powered</div>
+    </header>
+
+    <main class="calc-container">
+      <!-- NLP Input Panel -->
+      <div class="nlp-panel">
+        <div class="panel-label">✦ Tanya dengan bahasa natural</div>
+        <div class="nlp-input-wrap">
+          <textarea
+            id="nlpInput"
+            class="nlp-input"
+            placeholder="Contoh: berapa 25 dikali 4 plus 10? atau hitung luas lingkaran jari-jari 7..."
+            rows="3"
+          ></textarea>
+          <button class="nlp-btn" id="nlpBtn" onclick="processNLP()">
+            <span>→</span>
+          </button>
+        </div>
+        <div class="nlp-hints">
+          <span onclick="fillHint(this)">25% dari 800</span>
+          <span onclick="fillHint(this)">akar dari 144</span>
+          <span onclick="fillHint(this)">luas lingkaran r=5</span>
+          <span onclick="fillHint(this)">5 pangkat 3</span>
+        </div>
+      </div>
+
+      <!-- Display -->
+      <div class="display-panel">
+        <div class="display-expression" id="expression">—</div>
+        <div class="display-result" id="result">0</div>
+        <div class="display-ai-note" id="aiNote"></div>
+      </div>
+
+      <!-- Classic Keypad -->
+      <div class="keypad">
+        <div class="panel-label">Atau gunakan tombol</div>
+        <div class="keys">
+          <button class="key key-func" onclick="appendKey('Math.sqrt(')">√x</button>
+          <button class="key key-func" onclick="appendKey('Math.PI')">π</button>
+          <button class="key key-func" onclick="appendKey('**')">xⁿ</button>
+          <button class="key key-danger" onclick="clearAll()">AC</button>
+
+          <button class="key key-func" onclick="appendKey('Math.sin(')">sin</button>
+          <button class="key key-func" onclick="appendKey('Math.cos(')">cos</button>
+          <button class="key key-func" onclick="appendKey('Math.tan(')">tan</button>
+          <button class="key key-op" onclick="deleteLast()">⌫</button>
+
+          <button class="key key-func" onclick="appendKey('Math.log10(')">log</button>
+          <button class="key key-func" onclick="appendKey('Math.abs(')">|x|</button>
+          <button class="key key-func" onclick="appendKey('%')">%</button>
+          <button class="key key-op" onclick="appendKey('/')">÷</button>
+
+          <button class="key" onclick="appendKey('7')">7</button>
+          <button class="key" onclick="appendKey('8')">8</button>
+          <button class="key" onclick="appendKey('9')">9</button>
+          <button class="key key-op" onclick="appendKey('*')">×</button>
+
+          <button class="key" onclick="appendKey('4')">4</button>
+          <button class="key" onclick="appendKey('5')">5</button>
+          <button class="key" onclick="appendKey('6')">6</button>
+          <button class="key key-op" onclick="appendKey('-')">−</button>
+
+          <button class="key" onclick="appendKey('1')">1</button>
+          <button class="key" onclick="appendKey('2')">2</button>
+          <button class="key" onclick="appendKey('3')">3</button>
+          <button class="key key-op" onclick="appendKey('+')">+</button>
+
+          <button class="key" onclick="appendKey('0')">0</button>
+          <button class="key" onclick="appendKey('.')">.</button>
+          <button class="key key-paren" onclick="appendKey('(')">(</button>
+          <button class="key key-paren" onclick="appendKey(')')">)</button>
+
+          <button class="key key-equal" onclick="calculate()">=</button>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="history-panel">
+        <div class="panel-label">✦ Riwayat</div>
+        <div class="history-list" id="historyList">
+          <div class="history-empty">Belum ada perhitungan</div>
+        </div>
+      </div>
+    </main>
+
+    <div class="ai-thinking" id="aiThinking">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span>AI memproses...</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
